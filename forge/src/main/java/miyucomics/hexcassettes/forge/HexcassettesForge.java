@@ -1,6 +1,7 @@
 package miyucomics.hexcassettes.forge;
 
 import at.petrak.hexcasting.api.casting.ActionRegistryEntry;
+import at.petrak.hexcasting.common.lib.HexCreativeTabs;
 import at.petrak.hexcasting.common.lib.HexRegistries;
 
 import dev.architectury.platform.forge.EventBuses;
@@ -11,7 +12,10 @@ import static miyucomics.hexcassettes.Hexcassettes.LOGGER;
 import static miyucomics.hexcassettes.Hexcassettes.MOD_ID;
 import static miyucomics.hexcassettes.Hexcassettes.init;
 
+import miyucomics.hexcassettes.inits.HexcassettesItems;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
@@ -40,5 +44,11 @@ public final class HexcassettesForge {
         LOGGER.info("FORGE!");
 
         ACTION_REGISTRY.register(modEventBus);
+    }
+
+    @SubscribeEvent
+    public static void buildContents(BuildCreativeModeTabContentsEvent event) {
+        if (!event.getTab().equals(HexCreativeTabs.HEX)) return;
+        event.accept(HexcassettesItems.CASSETTE_ITEM);
     }
 }
