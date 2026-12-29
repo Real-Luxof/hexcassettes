@@ -44,16 +44,17 @@ public class CassetteState {
 
     public void tick(ServerPlayerEntity sp) {
         // if only Map.flatMap()...
-        hexes.forEach(
-            (key, hex) -> {
-                int delay = hex.delay();
-                if (delay <= 1) {
-                    hexes.remove(key);
-                    hex.cast(sp, key);
-                } else
-                    hexes.put(key, new QueuedHex(hex.hex(), hex.delay() - 1, hex.depth()));
-            }
-        );
+        var hexesEntries = hexes.entrySet();
+        for (var entry : hexesEntries) {
+            Iota key = entry.getKey();
+            QueuedHex hex = entry.getValue();
+            int delay = hex.delay();
+            if (delay <= 1) {
+                hexes.remove(key);
+                hex.cast(sp, key);
+            } else
+                hexes.put(key, new QueuedHex(hex.hex(), hex.delay() - 1, hex.depth()));
+        }
 
         Set<Iota> activeIndices = hexes.keySet();
         if (!previouslyActiveSlots.equals(activeIndices)) {
