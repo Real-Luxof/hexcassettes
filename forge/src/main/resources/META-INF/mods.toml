@@ -11,7 +11,7 @@ authors = "Miyucomics (original developer), Luxof (porter)"
 description = '''
 An addon for all your daemon and delaying needs!
 '''
-logoFile = "src/main/resources/assets/hexcassettes/icon.png"
+logoFile = "assets/hexcassettes/icon.png"
 
 [[dependencies.hexcassettes]]
 modId = "forge"
