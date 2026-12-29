@@ -80,7 +80,7 @@ public class OpEnqueue implements Action {
             new QueuedHex(IotaType.serialize(listIota), (int)Math.floor(delayIota.getDouble()), depth)
         );
 
-        if (ogStackSize - stack.size() == 3)
+        if (ogStackSize - stack.size() == 2)
             stack.add(keyIota);
 
         return new OperationResult(
