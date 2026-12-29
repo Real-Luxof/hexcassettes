@@ -81,7 +81,7 @@ public class OpEnqueue implements Action {
             )
         );
 
-        if (ogStackSize - stack.size() == 3)
+        if (ogStackSize - stack.size() == 2)
             stack.add(key);
 
         return new OperationResult(
