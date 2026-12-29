@@ -37,6 +37,7 @@ public final class HexcassettesForge {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         // Submit our event bus to let Architectury API register our content on the right time.
         EventBuses.registerModEventBus(MOD_ID, modEventBus);
+        modEventBus.addListener(HexcassettesForge::buildContents);
 
         // Run our common setup.
         LOGGER.info("Knock knock!");
